@@ -1,0 +1,24 @@
+flowchart LR
+  b1["Quantized Base Model"]
+  b2["LoRA Adapters"]
+  b3["Memory Optimization Layer"]
+  b4["Evaluation & Calibration Module"]
+  b1 -->|1. Load Base Model| b2
+  b2 -->|2. Inject Adapters| b3
+  b3 -->|3. Configure Optimizer| b3
+  b3 -->|4. Train| b4
+  b4 -->|5. Merge & Export| b4
+  b4 -->|6. Benchmark| b4
+
+flowchart TB
+  subgraph happy [Happy path]
+    h_b1["Quantized Base Model"]
+    h_b2["LoRA Adapters"]
+    h_b3["Memory Optimization Layer"]
+    h_b4["Evaluation & Calibration Module"]
+    h_b1 --> h_b2
+    h_b2 --> h_b3
+    h_b3 --> h_b4
+  end
+  fail["Failure / abstain"]
+  h_b4 -.-> fail

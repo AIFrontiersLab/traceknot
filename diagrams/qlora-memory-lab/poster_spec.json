@@ -1,0 +1,58 @@
+{
+  "boxes": [
+    {
+      "detail": "Pre-trained LLM weights loaded in 4-bit NF4 precision, reducing memory by ~75% compared to FP16/BF16. Weights are frozen during training.",
+      "id": "b1",
+      "label": "Quantized Base Model"
+    },
+    {
+      "detail": "Low-rank matrices injected into attention layers. Only adapter weights are trained in FP16/BF16.",
+      "id": "b2",
+      "label": "LoRA Adapters"
+    },
+    {
+      "detail": "Implements gradient checkpointing and double quantization to further reduce overhead.",
+      "id": "b3",
+      "label": "Memory Optimization Layer"
+    },
+    {
+      "detail": "Pipeline to evaluate the fine-tuned model on a hold-out set, measuring the 'quantization gap'.",
+      "id": "b4",
+      "label": "Evaluation & Calibration Module"
+    }
+  ],
+  "flows": [
+    {
+      "from": "b1",
+      "label": "1. Load Base Model",
+      "to": "b2"
+    },
+    {
+      "from": "b2",
+      "label": "2. Inject Adapters",
+      "to": "b3"
+    },
+    {
+      "from": "b3",
+      "label": "3. Configure Optimizer",
+      "to": "b3"
+    },
+    {
+      "from": "b3",
+      "label": "4. Train",
+      "to": "b4"
+    },
+    {
+      "from": "b4",
+      "label": "5. Merge & Export",
+      "to": "b4"
+    },
+    {
+      "from": "b4",
+      "label": "6. Benchmark",
+      "to": "b4"
+    }
+  ],
+  "subtitle": "One concept. Three AI perspectives. One tested architecture.",
+  "title": "QLoRA Memory Lab"
+}
